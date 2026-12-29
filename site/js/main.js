@@ -37,7 +37,6 @@ function reveal(elements) {
 
 function init() {
   const doc = document;
-  for (const el of doc.querySelectorAll("[data-js-only]")) el.removeAttribute("hidden");
 
   const initial = resolveRole(location.search);
   if (initial !== doc.documentElement.getAttribute("data-role") || location.search) applyRole(doc, initial);

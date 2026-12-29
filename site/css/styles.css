@@ -56,6 +56,12 @@
   display: none !important;
 }
 
+/* Controls that need JavaScript. A one-line script in <head> adds .js before
+   first paint, so they never pop in and shift the layout. */
+html:not(.js) [data-js-only] {
+  display: none;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

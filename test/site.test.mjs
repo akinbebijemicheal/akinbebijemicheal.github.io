@@ -31,7 +31,6 @@ function visible(el) {
 // The page as a visitor with JavaScript sees it in one role.
 function render(role) {
   const doc = fresh();
-  for (const el of all(doc, "[data-js-only]")) el.removeAttribute("hidden");
   applyRole(doc, role);
   return doc;
 }
@@ -53,11 +52,19 @@ test("without JavaScript the markup already shows exactly the backend view", () 
   assert.deepEqual(applyRole(doc, DEFAULT_ROLE), [], "applying the default role should change nothing");
 });
 
-test("JavaScript-only controls are hidden in the markup", () => {
+test("JavaScript-only controls hide without JS and never shift the layout", () => {
   const doc = fresh();
   const jsOnly = all(doc, "[data-js-only]");
   assert.ok(jsOnly.length >= 2);
-  for (const el of jsOnly) assert.ok(el.hasAttribute("hidden"), el.outerHTML.slice(0, 80));
+  // Hidden by CSS (html:not(.js)), not by the hidden attribute, so nothing pops in after load.
+  for (const el of jsOnly) assert.ok(!el.hasAttribute("hidden"), el.outerHTML.slice(0, 80));
+  const css = readFileSync(join(SITE, "css/styles.css"), "utf8");
+  assert.match(css, /html:not\(\.js\) \[data-js-only\]\s*\{\s*display: none;/);
+  // The .js class is set by an inline script in <head>, before the stylesheet applies.
+  const head = doc.head.innerHTML;
+  const inline = head.indexOf('document.documentElement.classList.add("js")');
+  assert.ok(inline !== -1, "inline .js script missing from <head>");
+  assert.ok(inline < head.indexOf("css/styles.css"), "the .js script must come before the stylesheet");
 });
 
 test("every data-roles value names a real role", () => {
