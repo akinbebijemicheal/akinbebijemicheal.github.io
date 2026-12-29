@@ -1,3 +1,6 @@
+node_modules/
+.lighthouse/
+.shots/
 
 # local editor config (not shared)
 .vscode

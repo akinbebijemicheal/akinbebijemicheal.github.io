@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #0b6b43; }
+    path { stroke: #ffffff; }
+    @media (prefers-color-scheme: dark) { rect { fill: #6cc49a; } path { stroke: #0b1a12; } }
+  </style>
+  <rect width="64" height="64" rx="14"/>
+  <path d="M14 46V18l9 16 9-16v28M38 46l7-28 7 28M40.5 37h9" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

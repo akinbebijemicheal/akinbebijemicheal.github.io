@@ -1,0 +1,9 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "void-style": ["error", { "style": "selfclosing" }],
+    "no-inline-style": "error",
+    "require-sri": "off",
+    "long-title": ["error", { "maxlength": 70 }]
+  }
+}

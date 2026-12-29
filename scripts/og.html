@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Social preview</title>
+    <style>
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        src: url("../site/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+        font-weight: 400 900;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f3f5f2;
+        color: #15201a;
+        font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
+      }
+      .frame {
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 72px 80px;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: 76px;
+        line-height: 1.02;
+        font-weight: 560;
+        letter-spacing: -0.03em;
+      }
+      .role {
+        margin: 24px 0 0;
+        font-size: 30px;
+        color: #48564e;
+      }
+      .url {
+        margin: 40px 0 0;
+        font-size: 22px;
+        color: #0b6b43;
+        font-weight: 500;
+      }
+      .statement {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 0 0 1px rgba(21, 32, 26, 0.12);
+        padding: 32px;
+      }
+      .head {
+        font-size: 20px;
+        font-weight: 600;
+        padding-bottom: 16px;
+      }
+      .row,
+      .total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 12px 0;
+        border-top: 1px solid rgba(21, 32, 26, 0.12);
+        font-size: 20px;
+        color: #48564e;
+      }
+      .row b,
+      .total b {
+        font-weight: 500;
+        color: #15201a;
+        font-size: 24px;
+        font-variant-numeric: tabular-nums;
+      }
+      .row.key b {
+        color: #0b6b43;
+        font-size: 36px;
+        letter-spacing: -0.02em;
+      }
+      .total {
+        border-top: 3px double #15201a;
+        color: #15201a;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div>
+        <h1>Micheal Newton Akinbebije</h1>
+        <p class="role">Backend engineer for payment, lending and credit systems</p>
+        <p class="url">akinbebijemicheal.github.io</p>
+      </div>
+      <div class="statement">
+        <div class="head">Statement</div>
+        <div class="row key"><span>Monthly payment volume</span><b>₦400M+</b></div>
+        <div class="row"><span>Customers supported</span><b>500k+</b></div>
+        <div class="row"><span>Scheduled jobs in production</span><b>76</b></div>
+        <div class="total"><span>Years building software</span><b>8+</b></div>
+      </div>
+    </div>
+  </body>
+</html>
