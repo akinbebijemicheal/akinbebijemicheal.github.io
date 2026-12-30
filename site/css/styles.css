@@ -1,13 +1,22 @@
 /* Micheal Akinbebije portfolio.
-   Direction: a statement, not a brochure. Cool paper, green-black ink, one
-   Naira-green accent, tabular figures, hairline ledger rows. The one bold
-   element is the "view this page as" switcher; everything else stays quiet.
-   Spacing sits on a 4px grid. Colour contrast is checked by test/contrast.test.mjs. */
+   Direction: an engineer's page. Cool paper, green-black ink, one Naira-green
+   accent. The hero visual is an API response of real figures that changes with
+   the "view this page as" switcher. A mono face carries the technical layer:
+   routes, dates, anchors, tokens and the console. Spacing sits on a 4px grid.
+   Colour contrast is checked by test/contrast.test.mjs. */
 
 @font-face {
   font-family: "Schibsted Grotesk";
   src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2-variations");
   font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }
@@ -23,7 +32,19 @@
   --accent: #0b6b43;
   --accent-ink: #ffffff;
   --shadow: 0 1px 2px rgba(21, 32, 26, 0.06);
+  --grid: rgba(21, 32, 26, 0.07);
 
+  /* The console stays dark in both themes. */
+  --code-bg: #0b110e;
+  --code-bar: #121a16;
+  --code-fg: #e3ebe6;
+  --code-key: #a9c9bb;
+  --code-str: #7fd3a8;
+  --code-num: #f2b866;
+  --code-dim: #7f8c86;
+  --code-hl: rgba(127, 211, 168, 0.1);
+
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
   --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wrap: 72rem;
@@ -43,6 +64,7 @@
     --accent: #6cc49a;
     --accent-ink: #0b1a12;
     --shadow: none;
+    --grid: rgba(230, 237, 232, 0.05);
   }
 }
 
@@ -167,7 +189,8 @@ a:hover {
   padding: 6px 10px;
   border-radius: 8px;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
   text-decoration: none;
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
@@ -178,6 +201,31 @@ a:hover {
 }
 
 /* Hero */
+
+.hero-band {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center top;
+}
+
+.hero-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 80% at 60% 45%, transparent 40%, var(--bg) 100%);
+}
+
+.hero-band > .hero {
+  position: relative;
+  z-index: 1;
+}
+
+.slash {
+  color: var(--accent);
+}
 
 .hero {
   display: grid;
@@ -211,7 +259,8 @@ a:hover {
   border: 0;
   margin: 0;
   font: inherit;
-  font-size: 0.9375rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-2);
   background: transparent;
@@ -333,77 +382,116 @@ h1 {
   margin-left: 8px;
 }
 
-/* The statement: the hero's visual. Rows like a bank statement, figures in
-   tabular numerals, the total under a double rule. */
+/* The console: the hero's visual. A JSON response of real figures. Lines
+   are blocks so the role-specific ones can hide without leaving gaps, and the
+   line numbers come from a counter that skips hidden lines. */
 
-.statement {
-  background: var(--surface);
+.console {
+  margin: 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
   border-radius: 16px;
-  box-shadow: var(--shadow), 0 0 0 1px var(--line);
-  padding: clamp(20px, 3vw, 32px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 48px -24px rgba(11, 17, 14, 0.45);
+  overflow: hidden;
+  font-family: var(--mono);
 }
 
-.statement-head {
+.console-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 4px 16px;
-  padding-bottom: 16px;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--code-bar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.8125rem;
+  color: var(--code-fg);
 }
 
-.statement-head h2 {
-  font-size: 1rem;
+.console-request {
+  overflow-wrap: anywhere;
+}
+
+.console-method {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(127, 211, 168, 0.14);
+  color: var(--code-str);
   font-weight: 600;
 }
 
-.statement-head p {
-  font-size: 0.8125rem;
-  color: var(--ink-3);
-}
-
-.statement-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 12px;
-  border-top: 1px solid var(--line);
-}
-
-.statement-row dt {
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-}
-
-.statement-row dd,
-.statement-total span:last-child {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  font-size: 1.25rem;
+.console-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--code-str);
   white-space: nowrap;
 }
 
-.statement-row.is-key dd {
-  color: var(--accent);
-  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--code-str);
 }
 
-.statement-total {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 4px;
-  padding-top: 12px;
-  border-top: 3px double var(--ink);
-  font-weight: 600;
+.code {
+  padding: 16px 0;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  counter-reset: line;
+  font-variant-numeric: tabular-nums;
 }
 
-.statement-total span:first-child {
-  font-size: 0.9375rem;
+.ln {
+  display: block;
+  position: relative;
+  /* Hanging indent: a wrapped line continues 4ch in from where it started. */
+  padding: 0 16px 0 calc(16px + 3ch + 4ch);
+  text-indent: -4ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  counter-increment: line;
+}
+
+.ln::before {
+  content: counter(line);
+  position: absolute;
+  left: 12px;
+  width: 2ch;
+  text-align: right;
+  color: var(--code-dim);
+  user-select: none;
+}
+
+.ln.hl {
+  background: var(--code-hl);
+  box-shadow: inset 2px 0 0 var(--code-str);
+}
+
+.k {
+  color: var(--code-key);
+}
+
+.s {
+  color: var(--code-str);
+}
+
+.n {
+  color: var(--code-num);
+}
+
+.p {
+  color: var(--code-dim);
+}
+
+.console-note {
+  padding: 10px 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.75rem;
+  color: var(--code-dim);
 }
 
 /* Sections */
@@ -418,6 +506,24 @@ h1 {
   padding-top: 24px;
   border-top: 1px solid var(--line);
   margin-bottom: 32px;
+}
+
+/* The hero band already ends in a rule, so the first section skips its own. */
+.hero-band + .section .section-head {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.anchor {
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.anchor:hover {
+  text-decoration: underline;
 }
 
 .section-head h2 {
@@ -469,7 +575,8 @@ h1 {
 }
 
 .ledger-meta {
-  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   color: var(--ink-3);
 }
 
@@ -489,7 +596,8 @@ h1 {
 }
 
 .job-when {
-  font-size: 0.9375rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   padding-top: 2px;
@@ -553,7 +661,24 @@ h1 {
 
 .skill dd {
   color: var(--ink-2);
-  max-width: 44rem;
+  max-width: 48rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags li {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 
 /* Contact */
@@ -629,6 +754,18 @@ h1 {
 }
 
 /* Footer */
+
+.build-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+code,
+.build {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -713,7 +850,12 @@ h1 {
     padding-block: 12px;
   }
   .nav-list {
-    margin-left: -8px;
+    margin-left: -6px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .nav-list a {
+    padding: 4px 6px;
   }
   .actions .button {
     flex: 1 1 100%;
@@ -732,6 +874,20 @@ h1 {
     --accent: #000000;
     --line: #cccccc;
     --shadow: none;
+    --grid: transparent;
+    --code-bg: #ffffff;
+    --code-bar: #ffffff;
+    --code-fg: #000000;
+    --code-key: #222222;
+    --code-str: #000000;
+    --code-num: #000000;
+    --code-dim: #555555;
+  }
+  .hero-band::after {
+    display: none;
+  }
+  .console {
+    box-shadow: 0 0 0 1px #cccccc;
   }
   .site-header nav,
   .lens,

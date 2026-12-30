@@ -91,7 +91,7 @@ for (const role of ROLES) {
   test(`view "${role}" is complete`, () => {
     const doc = render(role);
 
-    for (const slot of ["title", "summary", "cv"]) {
+    for (const slot of ["title", "summary", "cv", "console-role", "console-stack"]) {
       const shown = all(doc, `[data-slot="${slot}"]`).filter(visible);
       assert.equal(shown.length, 1, `exactly one ${slot} should show in ${role}`);
     }
@@ -99,6 +99,10 @@ for (const role of ROLES) {
     assert.equal(cv.getAttribute("href"), CV_FOR[role]);
     assert.ok(cv.hasAttribute("download"));
     assert.ok(statSync(join(SITE, CV_FOR[role])).size > 10_000, `${CV_FOR[role]} should be a real PDF`);
+
+    const request = doc.querySelector(".console-request");
+    const shownRequest = [...request.querySelectorAll("[data-roles]")].filter(visible).map((el) => el.textContent);
+    assert.deepEqual(shownRequest, [role], `console request line should end in ?role=${role}`);
 
     const pressed = all(doc, '[data-role-option][aria-pressed="true"]');
     assert.deepEqual(
@@ -274,10 +278,39 @@ test("dead or hijacked domains from old CVs are never linked", () => {
   }
 });
 
-test("the page stays light: HTML, CSS, JS and font under 160 KB", () => {
-  const files = ["index.html", "css/styles.css", "js/main.js", "js/roles.js", "fonts/schibsted-grotesk-latin-wght-normal.woff2"];
+test("the page stays light: HTML, CSS, JS and fonts under 200 KB", () => {
+  const files = [
+    "index.html",
+    "css/styles.css",
+    "js/main.js",
+    "js/roles.js",
+    "fonts/schibsted-grotesk-latin-wght-normal.woff2",
+    "fonts/jetbrains-mono-latin-wght-normal.woff2",
+  ];
   const total = files.reduce((sum, f) => sum + statSync(join(SITE, f)).size, 0);
-  assert.ok(total < 160 * 1024, `page weight ${Math.round(total / 1024)} KB`);
+  assert.ok(total < 200 * 1024, `page weight ${Math.round(total / 1024)} KB`);
+});
+
+test("the console is valid JSON in every view", () => {
+  for (const role of ROLES) {
+    const doc = render(role);
+    const json = all(doc, ".console .ln").filter(visible).map((ln) => ln.textContent).join("\n");
+    const data = JSON.parse(json);
+    assert.equal(data.name, "Micheal Newton Akinbebije");
+    assert.ok(typeof data.role === "string" && data.role.length > 0);
+    assert.equal(data.scheduled_jobs_in_prod, 76);
+    assert.equal(data.stack.length, 5);
+  }
+});
+
+test("the footer carries exactly one build marker for CI to stamp", () => {
+  // .github/workflows/pages.yml replaces this with the deployed commit; if the
+  // marker went missing the stamp would silently do nothing.
+  const markers = INDEX.match(/<code class="build">dev<\/code>/g) || [];
+  assert.equal(markers.length, 1);
+  const workflow = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+  // The workflow writes the marker inside a double-quoted shell string, so its quotes are escaped.
+  assert.ok(workflow.includes('<code class=\\"build\\">dev</code>'), "workflow must target the same marker");
 });
 
 test("the preview server never serves files outside site/", () => {

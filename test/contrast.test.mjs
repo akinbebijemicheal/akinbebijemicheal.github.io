@@ -40,6 +40,15 @@ const PAIRS = [
   ["accent", "bg", 4.5],
   ["accent", "surface", 4.5],
   ["accent-ink", "accent", 4.5],
+  // The console is dark in both themes.
+  ["code-fg", "code-bg", 7],
+  ["code-key", "code-bg", 4.5],
+  ["code-str", "code-bg", 4.5],
+  ["code-num", "code-bg", 4.5],
+  ["code-dim", "code-bg", 4.5],
+  ["code-fg", "code-bar", 7],
+  ["code-str", "code-bar", 4.5],
+  ["code-dim", "code-bar", 4.5],
 ];
 
 test("contrast math matches known WCAG values", () => {

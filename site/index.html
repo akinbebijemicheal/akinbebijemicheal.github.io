@@ -14,6 +14,7 @@
     <meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="css/styles.css" />
 
@@ -44,7 +45,7 @@
         "email": "mailto:michealakinbebije@gmail.com",
         "image": "https://akinbebijemicheal.github.io/og.png",
         "sameAs": [
-          "https://www.linkedin.com/in/akinbebije-micheal-68626522a",
+          "https://www.linkedin.com/in/micheal-newton-akinbebije-68626522a",
           "https://github.com/akinbebijemicheal"
         ],
         "alumniOf": {
@@ -76,16 +77,17 @@
         <a class="wordmark" href="./" aria-label="Micheal Akinbebije, home">Micheal Akinbebije</a>
         <nav aria-label="Sections">
           <ul class="nav-list">
-            <li><a href="#work">Work</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#work"><span class="slash" aria-hidden="true">/</span>work</a></li>
+            <li><a href="#experience"><span class="slash" aria-hidden="true">/</span>experience</a></li>
+            <li><a href="#projects"><span class="slash" aria-hidden="true">/</span>projects</a></li>
+            <li><a href="#contact"><span class="slash" aria-hidden="true">/</span>contact</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
     <main id="main">
+      <div class="hero-band">
       <section class="hero wrap" aria-labelledby="name">
         <div class="hero-text">
           <div class="lens" data-js-only>
@@ -143,42 +145,40 @@
           </p>
         </div>
 
-        <aside class="statement" aria-labelledby="statement-title">
-          <div class="statement-head">
-            <h2 id="statement-title">Statement</h2>
-            <p>Production figures from systems and teams I worked on</p>
+        <figure class="console" aria-labelledby="console-title">
+          <figcaption class="console-bar">
+            <span class="console-request" id="console-title"><span class="console-method">GET</span> /?role=<span data-roles="backend">backend</span><span data-roles="fullstack" hidden>fullstack</span><span data-roles="frontend" hidden>frontend</span><span data-roles="data" hidden>data</span><span data-roles="delivery" hidden>delivery</span></span>
+            <span class="console-status"><span class="status-dot" aria-hidden="true"></span>200 OK</span>
+          </figcaption>
+          <div class="code">
+            <span class="ln"><span class="p">{</span></span>
+            <span class="ln">  <span class="k">"name"</span><span class="p">:</span> <span class="s">"Micheal Newton Akinbebije"</span><span class="p">,</span></span>
+            <span class="ln" data-slot="console-role" data-roles="backend">  <span class="k">"role"</span><span class="p">:</span> <span class="s">"backend_engineer"</span><span class="p">,</span></span>
+            <span class="ln" data-slot="console-role" data-roles="fullstack" hidden>  <span class="k">"role"</span><span class="p">:</span> <span class="s">"fullstack_engineer"</span><span class="p">,</span></span>
+            <span class="ln" data-slot="console-role" data-roles="frontend" hidden>  <span class="k">"role"</span><span class="p">:</span> <span class="s">"frontend_engineer"</span><span class="p">,</span></span>
+            <span class="ln" data-slot="console-role" data-roles="data" hidden>  <span class="k">"role"</span><span class="p">:</span> <span class="s">"data_scientist"</span><span class="p">,</span></span>
+            <span class="ln" data-slot="console-role" data-roles="delivery" hidden>  <span class="k">"role"</span><span class="p">:</span> <span class="s">"technical_project_manager"</span><span class="p">,</span></span>
+            <span class="ln">  <span class="k">"experience_years"</span><span class="p">:</span> <span class="s">"8+"</span><span class="p">,</span></span>
+            <span class="ln hl">  <span class="k">"payment_volume_ngn_monthly"</span><span class="p">:</span> <span class="s">"400M+"</span><span class="p">,</span></span>
+            <span class="ln">  <span class="k">"customers_supported"</span><span class="p">:</span> <span class="s">"500k+"</span><span class="p">,</span></span>
+            <span class="ln">  <span class="k">"credit_score_users"</span><span class="p">:</span> <span class="s">"100k+"</span><span class="p">,</span></span>
+            <span class="ln">  <span class="k">"scheduled_jobs_in_prod"</span><span class="p">:</span> <span class="n">76</span><span class="p">,</span></span>
+            <span class="ln">  <span class="k">"developers_trained"</span><span class="p">:</span> <span class="s">"600+"</span><span class="p">,</span></span>
+            <span class="ln" data-slot="console-stack" data-roles="backend">  <span class="k">"stack"</span><span class="p">: [</span><span class="s">"NestJS"</span><span class="p">,</span> <span class="s">"Node.js"</span><span class="p">,</span> <span class="s">"PostgreSQL"</span><span class="p">,</span> <span class="s">"RabbitMQ"</span><span class="p">,</span> <span class="s">"Redis"</span><span class="p">]</span></span>
+            <span class="ln" data-slot="console-stack" data-roles="fullstack" hidden>  <span class="k">"stack"</span><span class="p">: [</span><span class="s">"NestJS"</span><span class="p">,</span> <span class="s">"React"</span><span class="p">,</span> <span class="s">"Next.js"</span><span class="p">,</span> <span class="s">"PostgreSQL"</span><span class="p">,</span> <span class="s">"Docker"</span><span class="p">]</span></span>
+            <span class="ln" data-slot="console-stack" data-roles="frontend" hidden>  <span class="k">"stack"</span><span class="p">: [</span><span class="s">"React"</span><span class="p">,</span> <span class="s">"Next.js"</span><span class="p">,</span> <span class="s">"Vue"</span><span class="p">,</span> <span class="s">"Redux"</span><span class="p">,</span> <span class="s">"TypeScript"</span><span class="p">]</span></span>
+            <span class="ln" data-slot="console-stack" data-roles="data" hidden>  <span class="k">"stack"</span><span class="p">: [</span><span class="s">"Python"</span><span class="p">,</span> <span class="s">"pandas"</span><span class="p">,</span> <span class="s">"scikit-learn"</span><span class="p">,</span> <span class="s">"TensorFlow"</span><span class="p">,</span> <span class="s">"SQL"</span><span class="p">]</span></span>
+            <span class="ln" data-slot="console-stack" data-roles="delivery" hidden>  <span class="k">"stack"</span><span class="p">: [</span><span class="s">"Jira"</span><span class="p">,</span> <span class="s">"Notion"</span><span class="p">,</span> <span class="s">"WBS"</span><span class="p">,</span> <span class="s">"Agile"</span><span class="p">,</span> <span class="s">"SOC 2"</span><span class="p">]</span></span>
+            <span class="ln"><span class="p">}</span></span>
           </div>
-          <dl class="statement-rows">
-            <div class="statement-row is-key">
-              <dt>Payment and loan volume, monthly</dt>
-              <dd>₦400M+</dd>
-            </div>
-            <div class="statement-row">
-              <dt>Active customers supported</dt>
-              <dd>500k+</dd>
-            </div>
-            <div class="statement-row">
-              <dt>People on a credit score I built</dt>
-              <dd>100k+</dd>
-            </div>
-            <div class="statement-row">
-              <dt>Scheduled jobs in production</dt>
-              <dd>76</dd>
-            </div>
-            <div class="statement-row">
-              <dt>Developers trained</dt>
-              <dd>600+</dd>
-            </div>
-          </dl>
-          <div class="statement-total">
-            <span>Years building software</span>
-            <span>8+</span>
-          </div>
-        </aside>
+          <p class="console-note">Figures from production systems and teams I worked on</p>
+        </figure>
       </section>
+      </div>
 
       <section id="work" class="section wrap" aria-labelledby="work-title">
         <div class="section-head">
+          <a class="anchor" href="#work">#work</a>
           <h2 id="work-title">Products I have worked on</h2>
           <p>Live products used by real customers. The numbers are from my time on each team.</p>
         </div>
@@ -230,6 +230,7 @@
 
       <section id="experience" class="section wrap" aria-labelledby="experience-title">
         <div class="section-head">
+          <a class="anchor" href="#experience">#experience</a>
           <h2 id="experience-title">Experience</h2>
           <p data-roles="backend">Highlights for backend roles. Switch the view at the top to see other sides of the same work.</p>
           <p data-roles="fullstack" hidden>Highlights for fullstack roles. Switch the view at the top to see other sides of the same work.</p>
@@ -380,6 +381,7 @@
 
       <section id="projects" class="section wrap" aria-labelledby="projects-title">
         <div class="section-head">
+          <a class="anchor" href="#projects">#projects</a>
           <h2 id="projects-title">Projects</h2>
           <p>Open source code first, then research and documents written for teams.</p>
         </div>
@@ -460,94 +462,96 @@
 
       <section id="skills" class="section wrap" aria-labelledby="skills-title">
         <div class="section-head">
+          <a class="anchor" href="#skills">#skills</a>
           <h2 id="skills-title">Skills</h2>
         </div>
         <dl class="skills">
           <div class="skill" data-roles="backend fullstack">
             <dt>Backend</dt>
-            <dd>NestJS, Node.js, Express, TypeScript, PHP (Laravel), Java, Go, Python (Django, FastAPI)</dd>
+            <dd><ul class="tags"><li>NestJS</li><li>Node.js</li><li>Express</li><li>TypeScript</li><li>PHP (Laravel)</li><li>Java</li><li>Go</li><li>Python (Django, FastAPI)</li></ul></dd>
           </div>
           <div class="skill" data-roles="frontend fullstack" hidden>
             <dt>Frontend</dt>
-            <dd>React, Next.js with server-side rendering, Vue, Redux, TypeScript, JavaScript, HTML, CSS, React i18n, progressive web apps</dd>
+            <dd><ul class="tags"><li>React</li><li>Next.js (SSR)</li><li>Vue</li><li>Redux</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>React i18n</li><li>PWAs</li></ul></dd>
           </div>
           <div class="skill" data-roles="frontend" hidden>
             <dt>Interface</dt>
-            <dd>Responsive design, dashboards, localisation, Bootstrap, jQuery</dd>
+            <dd><ul class="tags"><li>Responsive design</li><li>Dashboards</li><li>Localisation</li><li>Bootstrap</li><li>jQuery</li></ul></dd>
           </div>
           <div class="skill" data-roles="frontend" hidden>
             <dt>APIs</dt>
-            <dd>REST APIs, OAuth sign-in, Paystack payment flows, and Node.js, NestJS and PHP (Laravel) for the APIs behind the interface</dd>
+            <dd><ul class="tags"><li>REST APIs</li><li>OAuth sign-in</li><li>Paystack payment flows</li><li>Node.js</li><li>NestJS</li><li>PHP (Laravel)</li></ul></dd>
           </div>
           <div class="skill" data-roles="frontend" hidden>
             <dt>Shipping</dt>
-            <dd>CI/CD, Docker, Vercel</dd>
+            <dd><ul class="tags"><li>CI/CD</li><li>Docker</li><li>Vercel</li></ul></dd>
           </div>
           <div class="skill" data-roles="backend fullstack">
             <dt>Architecture</dt>
-            <dd>REST APIs, microservices, RabbitMQ, Kong API Gateway, scheduled jobs, concurrency control</dd>
+            <dd><ul class="tags"><li>REST APIs</li><li>Microservices</li><li>RabbitMQ</li><li>Kong API Gateway</li><li>Scheduled jobs</li><li>Concurrency control</li></ul></dd>
           </div>
           <div class="skill" data-roles="backend fullstack data">
             <dt>Databases</dt>
-            <dd>PostgreSQL, MySQL, MongoDB, Redis, Prisma, query optimisation, caching</dd>
+            <dd><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Prisma</li><li>Query optimisation</li><li>Caching</li></ul></dd>
           </div>
           <div class="skill" data-roles="data" hidden>
             <dt>Machine learning</dt>
-            <dd>Credit risk and behavioural scoring, automated dispute responses, training and retraining pipelines, pandas, scikit-learn, TensorFlow</dd>
+            <dd><ul class="tags"><li>Credit risk scoring</li><li>Behavioural scoring</li><li>Dispute auto-response models</li><li>Retraining pipelines</li><li>pandas</li><li>scikit-learn</li><li>TensorFlow</li></ul></dd>
           </div>
           <div class="skill" data-roles="data" hidden>
             <dt>Data engineering</dt>
-            <dd>Python data pipelines, scheduled jobs, web scraping, data cleaning and matching, Excel automation with openpyxl</dd>
+            <dd><ul class="tags"><li>Python pipelines</li><li>Scheduled jobs</li><li>Web scraping</li><li>Data cleaning</li><li>Record matching</li><li>openpyxl</li></ul></dd>
           </div>
           <div class="skill" data-roles="data" hidden>
             <dt>Analysis</dt>
-            <dd>Python, R, MATLAB and SQL in Jupyter, Tableau, SPSS, fraud and transaction analysis, reconciliation, product metrics</dd>
+            <dd><ul class="tags"><li>Python</li><li>R</li><li>MATLAB</li><li>SQL</li><li>Jupyter</li><li>Tableau</li><li>SPSS</li><li>Fraud analysis</li><li>Reconciliation</li><li>Product metrics</li></ul></dd>
           </div>
           <div class="skill" data-roles="fullstack" hidden>
             <dt>Data and AI</dt>
-            <dd>Python (pandas, scikit-learn, TensorFlow), R, MATLAB, Jupyter, Tableau, data pipelines, web scraping</dd>
+            <dd><ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>TensorFlow</li><li>R</li><li>MATLAB</li><li>Jupyter</li><li>Tableau</li><li>Data pipelines</li><li>Web scraping</li></ul></dd>
           </div>
           <div class="skill" data-roles="backend fullstack data">
             <dt>Cloud and DevOps</dt>
-            <dd>Docker, Kubernetes, AWS, GCP, CI/CD, CapRover, Linux</dd>
+            <dd><ul class="tags"><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>GCP</li><li>CI/CD</li><li>CapRover</li><li>Linux</li></ul></dd>
           </div>
           <div class="skill" data-roles="backend fullstack">
             <dt>Integrations</dt>
-            <dd>Paystack, OAuth (Azure AD, Slack, Zoom, GitHub), credit bureau data</dd>
+            <dd><ul class="tags"><li>Paystack</li><li>OAuth (Azure AD, Slack, Zoom, GitHub)</li><li>Credit bureau data</li></ul></dd>
           </div>
           <div class="skill" data-roles="backend">
             <dt>Security</dt>
-            <dd>API security, secrets management, access control, HIPAA and SOC 2 awareness</dd>
+            <dd><ul class="tags"><li>API security</li><li>Secrets management</li><li>Access control</li><li>HIPAA and SOC 2 awareness</li></ul></dd>
           </div>
           <div class="skill" data-roles="delivery" hidden>
             <dt>Delivery</dt>
-            <dd>Project planning, work breakdown structures, scoping and estimation, release management, Agile</dd>
+            <dd><ul class="tags"><li>Project planning</li><li>Work breakdown structures</li><li>Scoping and estimation</li><li>Release management</li><li>Agile</li></ul></dd>
           </div>
           <div class="skill" data-roles="delivery" hidden>
             <dt>Product</dt>
-            <dd>Requirements and technical specifications, product metrics, prioritisation, stakeholder communication</dd>
+            <dd><ul class="tags"><li>Requirements</li><li>Technical specifications</li><li>Product metrics</li><li>Prioritisation</li><li>Stakeholder communication</li></ul></dd>
           </div>
           <div class="skill" data-roles="delivery fullstack" hidden>
             <dt>Leadership</dt>
-            <dd>Engineering team leadership, mentoring and training over 600 developers, code reviews</dd>
+            <dd><ul class="tags"><li>Team leadership</li><li>Mentoring</li><li>Training 600+ developers</li><li>Code reviews</li></ul></dd>
           </div>
           <div class="skill" data-roles="delivery" hidden>
             <dt>Risk and compliance</dt>
-            <dd>HIPAA and SOC 2 ownership, fraud investigation, transaction reconciliation</dd>
+            <dd><ul class="tags"><li>HIPAA and SOC 2 ownership</li><li>Fraud investigation</li><li>Transaction reconciliation</li></ul></dd>
           </div>
           <div class="skill" data-roles="delivery" hidden>
             <dt>Technical</dt>
-            <dd>NestJS, Node.js, React, PHP, Python, PostgreSQL, MongoDB, Docker, AWS</dd>
+            <dd><ul class="tags"><li>NestJS</li><li>Node.js</li><li>React</li><li>PHP</li><li>Python</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>AWS</li></ul></dd>
           </div>
           <div class="skill">
             <dt>Tools</dt>
-            <dd>Git and GitHub, Jira, Trello, ClickUp, Notion</dd>
+            <dd><ul class="tags"><li>Git</li><li>GitHub</li><li>Jira</li><li>Trello</li><li>ClickUp</li><li>Notion</li></ul></dd>
           </div>
         </dl>
       </section>
 
       <section id="education" class="section wrap" aria-labelledby="education-title">
         <div class="section-head">
+          <a class="anchor" href="#education">#education</a>
           <h2 id="education-title">Education</h2>
         </div>
         <ul class="ledger">
@@ -581,7 +585,7 @@
           <a class="contact-email" href="mailto:michealakinbebije@gmail.com">michealakinbebije@gmail.com</a>
         </p>
         <ul class="contact-links">
-          <li><a href="https://www.linkedin.com/in/akinbebije-micheal-68626522a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/micheal-newton-akinbebije-68626522a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="https://github.com/akinbebijemicheal" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
         <div class="cv-list">
@@ -600,8 +604,8 @@
     <footer class="site-footer">
       <div class="wrap footer-row">
         <p>© 2026 Micheal Newton Akinbebije</p>
-        <p>
-          Plain HTML, CSS and a little JavaScript.
+        <p class="build-line">
+          <span>build <code class="build">dev</code></span>
           <a href="https://github.com/akinbebijemicheal/akinbebijemicheal.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
         </p>
       </div>

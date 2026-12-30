@@ -16,6 +16,8 @@ Aliases work too: `?role=tpm`, `?role=ds`, `?role=full-stack` and others (see `s
 
 Plain HTML, CSS and a little JavaScript. No framework, no build step, no third-party requests. Without JavaScript the page shows the backend view in full.
 
+The hero is an API response: a JSON console of real figures whose request line, role and stack change with the view. The footer shows the commit the live site was deployed from; CI stamps it over the `<code class="build">dev</code>` marker.
+
 ## Layout
 
 ```
@@ -26,7 +28,7 @@ site/                 everything GitHub Pages serves
   js/roles.js         pure role logic, shared with the tests
   js/main.js          switcher wiring
   cv/                 the five CV PDFs
-  fonts/              Schibsted Grotesk (OFL), self-hosted
+  fonts/              Schibsted Grotesk and JetBrains Mono (both OFL), self-hosted
   og.png              social preview, generated
 scripts/
   serve.mjs           local preview server
@@ -71,7 +73,9 @@ npm run og             # rebuild site/og.png
 - No third-party scripts, styles or fonts; total page weight under 160 KB
 - JSON-LD and social metadata are valid; `og.png` exists
 - Copy rules: no em dashes, arrows, exclamation marks or filler words
-- Colour tokens meet WCAG AA in light and dark themes
+- The console is valid JSON in every view, and its request line names the view
+- Colour tokens meet WCAG AA in light and dark themes, including the console palette
+- The footer build marker exists exactly once, matching what CI stamps
 - Dead domains from old CVs (moza.africa, unixp.ng) are never linked
 - The preview server cannot serve files outside `site/`
 

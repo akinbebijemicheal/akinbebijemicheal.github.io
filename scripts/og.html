@@ -25,13 +25,13 @@
         height: 630px;
         padding: 72px 80px;
         display: grid;
-        grid-template-columns: 1.15fr 1fr;
+        grid-template-columns: 1fr 1.05fr;
         gap: 64px;
         align-items: center;
       }
       h1 {
         margin: 0;
-        font-size: 76px;
+        font-size: 68px;
         line-height: 1.02;
         font-weight: 560;
         letter-spacing: -0.03em;
@@ -47,45 +47,56 @@
         color: #0b6b43;
         font-weight: 500;
       }
-      .statement {
-        background: #ffffff;
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("../site/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+        font-weight: 100 800;
+      }
+      body {
+        background-color: #f3f5f2;
+        background-image: linear-gradient(rgba(21, 32, 26, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 32, 26, 0.07) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+      .url {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .console {
+        background: #0b110e;
+        color: #e3ebe6;
         border-radius: 20px;
-        box-shadow: 0 0 0 1px rgba(21, 32, 26, 0.12);
-        padding: 32px;
+        overflow: hidden;
+        font-family: "JetBrains Mono", monospace;
+        box-shadow: 0 30px 60px -30px rgba(11, 17, 14, 0.6);
       }
-      .head {
-        font-size: 20px;
-        font-weight: 600;
-        padding-bottom: 16px;
-      }
-      .row,
-      .total {
+      .bar {
         display: flex;
         justify-content: space-between;
-        align-items: baseline;
-        padding: 12px 0;
-        border-top: 1px solid rgba(21, 32, 26, 0.12);
-        font-size: 20px;
-        color: #48564e;
+        padding: 16px 22px;
+        background: #121a16;
+        font-size: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       }
-      .row b,
-      .total b {
-        font-weight: 500;
-        color: #15201a;
-        font-size: 24px;
-        font-variant-numeric: tabular-nums;
+      .bar b {
+        background: rgba(127, 211, 168, 0.14);
+        color: #7fd3a8;
+        padding: 1px 8px;
+        border-radius: 5px;
+        margin-right: 8px;
       }
-      .row.key b {
-        color: #0b6b43;
-        font-size: 36px;
-        letter-spacing: -0.02em;
+      .ok {
+        color: #7fd3a8;
       }
-      .total {
-        border-top: 3px double #15201a;
-        color: #15201a;
-        font-weight: 600;
-        margin-top: 4px;
+      .code {
+        padding: 18px 22px;
+        font-size: 18px;
+        line-height: 1.75;
+        white-space: pre;
       }
+      .k { color: #a9c9bb; }
+      .s { color: #7fd3a8; }
+      .n { color: #f2b866; }
+      .p { color: #7f8c86; }
+      .hl { display: block; margin: 0 -22px; padding: 0 22px; background: rgba(127, 211, 168, 0.1); box-shadow: inset 3px 0 0 #7fd3a8; }
     </style>
   </head>
   <body>
@@ -95,12 +106,14 @@
         <p class="role">Backend engineer for payment, lending and credit systems</p>
         <p class="url">akinbebijemicheal.github.io</p>
       </div>
-      <div class="statement">
-        <div class="head">Statement</div>
-        <div class="row key"><span>Monthly payment volume</span><b>₦400M+</b></div>
-        <div class="row"><span>Customers supported</span><b>500k+</b></div>
-        <div class="row"><span>Scheduled jobs in production</span><b>76</b></div>
-        <div class="total"><span>Years building software</span><b>8+</b></div>
+      <div class="console">
+        <div class="bar"><span><b>GET</b>/?role=backend</span><span class="ok">200 OK</span></div>
+        <div class="code"><span class="p">{</span>
+  <span class="k">"role"</span><span class="p">:</span> <span class="s">"backend_engineer"</span><span class="p">,</span>
+<span class="hl">  <span class="k">"payment_volume_ngn_monthly"</span><span class="p">:</span> <span class="s">"400M+"</span><span class="p">,</span></span>  <span class="k">"customers_supported"</span><span class="p">:</span> <span class="s">"500k+"</span><span class="p">,</span>
+  <span class="k">"scheduled_jobs_in_prod"</span><span class="p">:</span> <span class="n">76</span><span class="p">,</span>
+  <span class="k">"experience_years"</span><span class="p">:</span> <span class="s">"8+"</span>
+<span class="p">}</span></div>
       </div>
     </div>
   </body>

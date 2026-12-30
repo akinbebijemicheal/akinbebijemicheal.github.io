@@ -43,6 +43,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      - name: Stamp the deployed commit into the footer
+        run: |
+          short="${GITHUB_SHA::7}"
+          url="https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          stamp="<a href=\"${url}\" target=\"_blank\" rel=\"noopener noreferrer\"><code class=\"build\">${short}</code></a> on $(date -u +%Y-%m-%d)"
+          sed -i "s|<code class=\"build\">dev</code>|${stamp}|" site/index.html
+          grep -q "code class=\"build\">${short}<" site/index.html || { echo "build stamp not applied"; exit 1; }
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
